@@ -1,0 +1,13 @@
+# data / model binaries (large, fetched from the tutorial repo)
+*.xz
+*.pt
+*.pth
+n_iv.csv
+n_iv_multi_config.csv
+*.whl
+*.exe
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
