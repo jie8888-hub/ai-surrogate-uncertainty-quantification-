@@ -27,6 +27,11 @@
 
 > 洞见：Id 跨 5 个数量级 → 误差是**乘性/异方差**的，这直接预示 Part II 中"等宽区间"必然坑（见 §2.2）。
 
+![数据分布](figs/fig_data_overview.png)
+![特征相关](figs/fig_feature_correlation.png)
+![IV 曲线](figs/fig_iv_curves.png)
+![设计空间](figs/fig_design_space.png)
+
 ---
 
 ## 2. 实验设计与结果对比（对应提交要求 2）
@@ -47,6 +52,8 @@
 | lhs_design | 0.647 (6) | 0.878 (20) | 0.99928 (60) |
 
 （`results/results_part1.csv`；曲线见 `figs/fig_part1_r2_vs_n.png`、`fig_part1_mape_vs_n.png`）
+
+![Part I 曲线](figs/fig_part1_r2_vs_n.png)
 
 **结论（核心挑战的答案）**：
 - **无法显著超越随机**：`stratified_bias` ≈ `random`（30k 仅高 0.0001），**显式平衡偏置几乎无收益**——因为偏置空间本就已被随机采样均匀覆盖。
@@ -72,6 +79,9 @@
 | **mondrian** | **0.8987** | 1.11e−5 | **7.48e−6** | **1.111e−5（−15%）** |
 
 （`figs/fig_conditional_coverage.png`：按 Id 量级分档的条件覆盖率；`figs/fig_width_comparison.png`：等覆盖率宽度对比）
+
+![条件覆盖率](figs/fig_conditional_coverage.png)
+![等覆盖率宽度对比](figs/fig_width_comparison.png)
 
 **结论（核心挑战的答案）**：
 - **baseline 在未见 config 上系统性欠覆盖（85.1% < 90%）**——等宽区间忽略异方差 + config 漂移。
