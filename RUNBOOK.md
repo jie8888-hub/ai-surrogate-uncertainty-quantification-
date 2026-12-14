@@ -46,3 +46,18 @@ python code/plot_improved_cp.py
 ## 4. 运行环境实测
 - GPU：NVIDIA RTX 3080 Laptop（17.2 GB），torch 2.6.0+cu124。
 - Part I 全 sweep（12 个模型）约 1.5 分钟；Part II 后处理 < 10 秒。
+
+## 5. 推送到你自己的 GitHub 仓库
+若你的网络能直连 GitHub：
+```bash
+git init && git add . && git commit -m "init"
+git branch -M main
+git remote add origin https://github.com/<owner>/<repo>.git
+git push -u origin main
+```
+若 `git push` 被网络阻断（常见于受限网络），用 REST API 推送（无需 git 协议）：
+```bash
+set GITHUB_TOKEN=<有 repo 权限的 PAT>
+python scripts/push_repo.py --owner <owner> --repo <repo> --dir .
+```
+`scripts/push_repo.py` 会自动处理空仓库（先建初始 README 再整包提交）。
